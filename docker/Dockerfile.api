@@ -1,0 +1,22 @@
+FROM python:3.11-slim
+
+# Set working directory inside the container
+WORKDIR /app
+
+# Copy and install dependencies first (Docker caches this layer)
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy source code and trained model
+COPY src/ ./src/
+COPY models/ ./models/
+
+# Tell Docker this container listens on port 8000
+EXPOSE 8000
+
+# Health check — Docker will ping /health every 30s
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
+
+# Start the API
+CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

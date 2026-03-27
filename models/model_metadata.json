@@ -1,0 +1,46 @@
+{
+  "model_name": "XGBoost",
+  "model_version": "1.0",
+  "features": [
+    "area",
+    "floor_mid",
+    "district_num",
+    "market_segment_code",
+    "type_of_sale_num",
+    "tenure_years",
+    "property_age",
+    "contract_year"
+  ],
+  "target": "price",
+  "train_size": 13535,
+  "test_size": 3384,
+  "metrics": {
+    "MAE": 52343.89,
+    "RMSE": 74695.29,
+    "R2": 0.9491,
+    "MAPE": 3.76
+  },
+  "baseline_metrics": {
+    "MAE": 90845.89,
+    "RMSE": 126661.82,
+    "R2": 0.8538
+  },
+  "improvement_vs_baseline_pct": 42.38,
+  "xgb_params": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+  },
+  "feature_importance": {
+    "contract_year": 0.2556000053882599,
+    "type_of_sale_num": 0.21289999783039093,
+    "market_segment_code": 0.20559999346733093,
+    "area": 0.16220000386238098,
+    "property_age": 0.1039000004529953,
+    "district_num": 0.04540000110864639,
+    "floor_mid": 0.014399999752640724,
+    "tenure_years": 0.0
+  }
+}

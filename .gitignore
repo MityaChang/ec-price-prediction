@@ -1,0 +1,37 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Models (large binary files)
+*.pkl
+*.joblib
+!models/.gitkeep
+!models/model_metadata.json
+
+# Data
+*.csv
+!data/.gitkeep
+
+# Logs
+*.log
+docs
